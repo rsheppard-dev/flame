@@ -39,16 +39,7 @@ const nextConfig = {
   },
   turbopack: {
     // Match the webpack extension order so Turbopack resolves TS/TSX first.
-    resolveExtensions: [
-      '.cts',
-      '.cjs',
-      '.ts',
-      '.tsx',
-      '.js',
-      '.jsx',
-      '.mts',
-      '.mjs',
-    ],
+    resolveExtensions: ['.cts', '.cjs', '.ts', '.tsx', '.js', '.jsx', '.mts', '.mjs'],
   },
   reactStrictMode: true,
   redirects,

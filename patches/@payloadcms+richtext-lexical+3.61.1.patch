@@ -1,0 +1,36 @@
+diff --git a/dist/field/Field.js b/dist/field/Field.js
+index 1ac25e8..2b7d18a 100644
+--- a/dist/field/Field.js
++++ b/dist/field/Field.js
+@@
+-const baseClass = 'rich-text-lexical';
++const baseClass = 'rich-text-lexical';
++const cloneSerializable = value => {
++  if (value === undefined) {
++    return undefined;
++  }
++  if (typeof globalThis.structuredClone === 'function') {
++    try {
++      return globalThis.structuredClone(value);
++    } catch {
++      // fall through to returning the original value
++    }
++  }
++  return value;
++};
+@@
+-    if (prevValueRef.current !== value_0 && !dequal(JSON.parse(JSON.stringify(prevValueRef.current)), value_0)) {
+-      prevInitialValueRef.current = initialValue_0;
+-      prevValueRef.current = value_0;
+-      setRerenderProviderKey(new Date());
+-    }
++    if (prevValueRef.current !== value_0) {
++      const prevValueComparable = cloneSerializable(prevValueRef.current);
++      const nextValueComparable = cloneSerializable(value_0);
++      if (!dequal(prevValueComparable, nextValueComparable)) {
++        prevInitialValueRef.current = initialValue_0;
++        prevValueRef.current = value_0;
++        setRerenderProviderKey(new Date());
++      }
++    }
+   });

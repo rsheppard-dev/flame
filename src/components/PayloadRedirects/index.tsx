@@ -1,5 +1,5 @@
 import type React from 'react'
-import type { Page, Post } from '@/payload-types'
+import type { Page } from '@/payload-types'
 
 import { getCachedDocument } from '@/utilities/getDocument'
 import { getCachedRedirects } from '@/utilities/getRedirects'
@@ -23,20 +23,17 @@ export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }
 
     let redirectUrl: string
 
-    if (typeof redirectItem.to?.reference?.value === 'string') {
-      const collection = redirectItem.to?.reference?.relationTo
-      const id = redirectItem.to?.reference?.value
+    const reference = redirectItem.to?.reference
 
-      const document = (await getCachedDocument(collection, id)()) as Page | Post
-      redirectUrl = `${redirectItem.to?.reference?.relationTo !== 'pages' ? `/${redirectItem.to?.reference?.relationTo}` : ''}/${
-        document?.slug
-      }`
-    } else {
-      redirectUrl = `${redirectItem.to?.reference?.relationTo !== 'pages' ? `/${redirectItem.to?.reference?.relationTo}` : ''}/${
-        typeof redirectItem.to?.reference?.value === 'object'
-          ? redirectItem.to?.reference?.value?.slug
-          : ''
-      }`
+    if (reference) {
+      if (typeof reference.value === 'string') {
+        const document = (await getCachedDocument(reference.relationTo, reference.value)()) as Page
+        const slug = document?.slug || ''
+        redirectUrl = slug === 'home' ? '/' : `/${slug}`
+      } else if (typeof reference.value === 'object' && reference.value?.slug) {
+        const slug = reference.value.slug
+        redirectUrl = slug === 'home' ? '/' : `/${slug}`
+      }
     }
 
     if (redirectUrl) redirect(redirectUrl)

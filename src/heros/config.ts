@@ -4,6 +4,7 @@ import {
   FixedToolbarFeature,
   HeadingFeature,
   InlineToolbarFeature,
+  TextStateFeature,
   lexicalEditor,
 } from '@payloadcms/richtext-lexical'
 
@@ -48,12 +49,25 @@ export const hero: Field = {
             HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
             FixedToolbarFeature(),
             InlineToolbarFeature(),
+            TextStateFeature({
+              state: {
+                highlight: {
+                  orange: {
+                    label: 'Orange text ',
+                    css: {
+                      color: 'var(--color-primary)',
+                    },
+                  },
+                },
+              },
+            }),
           ]
         },
       }),
       label: false,
     },
     linkGroup({
+      appearances: false,
       overrides: {
         maxRows: 2,
       },

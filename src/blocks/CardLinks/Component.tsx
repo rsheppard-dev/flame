@@ -6,8 +6,8 @@ import CardComponent from './CardComponent'
 export const CardLinksBlock: React.FC<CardLinksBlockProps> = ({ cards }) => {
   if (!cards || cards.length === 0) return null
   return (
-    <section className="container my-16">
-      <div className="flex flex-col gap-16">
+    <section className="container p-0">
+      <div className="flex min-w-full flex-col space-y-16">
         {cards.map((card, index) => (
           <CardComponent key={card.id} index={index} {...card} />
         ))}

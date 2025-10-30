@@ -23,6 +23,7 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
     fill,
     pictureClassName,
     imgClassName,
+    imgStyle,
     priority,
     resource,
     size: sizeFromProps,
@@ -56,6 +57,31 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
         .map(([, value]) => `(max-width: ${value}px) ${value * 2}w`)
         .join(', ')
 
+  const formatFocalValue = (value?: number | null) => {
+    if (typeof value !== 'number') return undefined
+    const normalized = value >= 0 && value <= 1 ? value * 100 : value
+    const clamped = Math.min(Math.max(normalized, 0), 100)
+    return `${clamped}%`
+  }
+
+  const focalX = formatFocalValue(
+    typeof resource === 'object' && resource ? resource.focalX : undefined,
+  )
+  const focalY = formatFocalValue(
+    typeof resource === 'object' && resource ? resource.focalY : undefined,
+  )
+
+  const shouldApplyFocalPoint =
+    !imgStyle?.objectPosition && (typeof focalX === 'string' || typeof focalY === 'string')
+
+  const focalPointStyle = shouldApplyFocalPoint
+    ? {
+        objectPosition: `${focalX ?? '50%'} ${focalY ?? '50%'}`,
+      }
+    : undefined
+
+  const mergedImgStyle = focalPointStyle ? { ...imgStyle, ...focalPointStyle } : imgStyle
+
   return (
     <picture className={cn(pictureClassName)}>
       <NextImage
@@ -71,6 +97,7 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
         sizes={sizes}
         src={src}
         width={!fill ? width : undefined}
+        style={mergedImgStyle}
       />
     </picture>
   )

@@ -7,7 +7,8 @@ import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
 import { StepsBlock } from '@/blocks/Steps/Component'
-import { CardLinksBlock } from './CardLinks/Component'
+import { CardLinksBlock } from '@/blocks/CardLinks/Component'
+import { LogoCarouselBlock } from '@/blocks/Carousel/Component'
 
 const blockComponents = {
   content: ContentBlock,
@@ -16,6 +17,7 @@ const blockComponents = {
   mediaBlock: MediaBlock,
   steps: StepsBlock,
   cardLinks: CardLinksBlock,
+  carousel: LogoCarouselBlock,
 }
 
 export const RenderBlocks: React.FC<{
@@ -37,6 +39,7 @@ export const RenderBlocks: React.FC<{
             if (Block) {
               return (
                 <div className="my-16" key={index}>
+                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
                   <Block {...block} disableInnerContainer />
                 </div>
               )
